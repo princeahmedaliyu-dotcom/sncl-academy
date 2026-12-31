@@ -1,0 +1,6 @@
+{
+  "name": "SNCL ACADEMY",
+  "description": "SNCL ACADEMY — Complete Nigerian National Curriculum Virtual School Management and E-Learning Platform (KG1 to SSS3), serving families from administrative offices in Riyadh, Saudi Arabia and Kano, Nigeria.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

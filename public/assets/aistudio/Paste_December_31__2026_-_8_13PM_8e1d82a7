@@ -1,0 +1,799 @@
+# MASTER PROJECT PROMPT — SNCL ACADEMY
+## Complete Virtual School Management and E-Learning Platform
+
+### 1. PROJECT OVERVIEW
+
+Build a complete, secure, professional, production-ready virtual school platform named **SNCL ACADEMY**.
+
+SNCL ACADEMY will deliver the Nigerian national curriculum through a virtual learning environment, serving students from Kindergarten through Senior Secondary School.
+
+This is a new, independent project. It must not be merged with, depend on, or overwrite my existing Pluracore Business Solutions project, repository, database, hosting configuration, or website.
+
+**GitHub repository:**  
+https://github.com/princeahmedaliyu-dotcom/sncl-academy.git
+
+**Preferred website address:**  
+`sncl-academy.pages.dev` or another available custom domain that I approve.
+
+**School administrative offices:**
+- Riyadh, Saudi Arabia
+- Kano, Nigeria
+
+**Brand colours:**
+- Blue
+- Purple
+- White
+
+Create a modern, trustworthy educational brand with a professional, responsive interface suitable for desktop computers, tablets and mobile phones.
+
+The platform must support real users, real records, secure authentication, persistent database storage, document uploads, email notifications and properly implemented administrative workflows. Do not deliver only a visual prototype or a collection of non-functional dashboard buttons.
+
+### 2. EDUCATIONAL STRUCTURE
+
+Support the following 15 educational levels:
+
+**Kindergarten**
+- KG1
+- KG2
+- KG3
+
+**Primary School**
+- Primary 1
+- Primary 2
+- Primary 3
+- Primary 4
+- Primary 5
+- Primary 6
+
+**Junior Secondary School**
+- JSS1
+- JSS2
+- JSS3
+
+**Senior Secondary School**
+- SSS1
+- SSS2
+- SSS3
+
+Every level must have its own subjects, curriculum resources, enrolled students, teachers, class activities, assignments, assessments, results and appropriate academic records.
+
+The system must support configurable academic sessions, terms, promotion rules and grading policies.
+
+### 3. WEBSITE AND PUBLIC PAGES
+
+Create a complete public-facing school website with:
+
+- Home page
+- About the school
+- Our educational programmes
+- Kindergarten, Primary, Junior Secondary and Senior Secondary pages
+- Admissions information
+- Admission application form
+- Tuition and fee information
+- Academic calendar
+- News and announcements
+- Events
+- Frequently asked questions
+- Contact page
+- Riyadh and Kano office information
+- Privacy policy
+- Terms and conditions
+- Student login
+- Teacher and staff login
+- Super Admin login
+
+Include professional banners, school branding, appropriate educational imagery and clear calls to action.
+
+All public website content, images, PDFs, menus, announcements, contact details and other configurable content must be editable through the administrative portal. Avoid hard-coding content that administrators should be able to change.
+
+### 4. USER ROLES AND ACCESS CONTROL
+
+Implement secure, role-based access control.
+
+The system must support:
+
+1. Primary Super Admin
+2. Additional Super Admins
+3. School Administrators
+4. Admissions Officers
+5. Finance Officers
+6. Academic Administrators
+7. Teachers and Facilitators
+8. Students
+9. Other authorized staff
+
+Permissions must be configurable and restricted according to each role.
+
+#### Super Admin authority
+
+Super Admins must have comprehensive management capabilities across the entire platform, including:
+
+- Website pages, text, images, documents and branding
+- Admissions and applicant records
+- Student profiles and accounts
+- Staff and teacher profiles
+- Class and subject assignments
+- Curriculum resources
+- Payments and financial records
+- Academic sessions and terms
+- Live classes and meeting schedules
+- Assignments, quizzes and examinations
+- Results and grading
+- Transcripts, certificates and school documents
+- Notifications and announcements
+- Reports and analytics
+- User permissions
+- Platform settings
+- Audit logs
+- Database-backed administrative operations
+
+Authorized Super Admins must be able to add, edit, review, approve, deactivate and, where appropriate, archive or delete records.
+
+Use safeguards for sensitive actions. Financial and academic records should not be permanently deleted casually. Preserve audit trails and support correction or reversal workflows where necessary.
+
+### 5. SUPER ADMIN ACCOUNTS AND AUTHENTICATION
+
+The following two email addresses are the designated initial Super Admin identities:
+
+- `Alyugentleahmed@gmail.com`
+- `Snclglobalacademy@gmail.com`
+
+Implement a secure authentication and authorization process for these identities.
+
+Requirements:
+
+- Support email and password authentication.
+- Support Google sign-in using an existing Google account.
+- Verify the user's identity before granting access.
+- Authorize Super Admin privileges through trusted server-side configuration or database-backed role assignments.
+- Do not grant Super Admin access merely because someone enters one of these email addresses.
+- Ensure Google sign-in and email/password authentication both validate the same authorized identity and role.
+- Provide secure password reset and account recovery.
+- Require verified email addresses for account activation.
+- Recommend or enforce multi-factor authentication for Super Admins.
+- Use secure, HTTP-only session cookies where appropriate.
+- Apply login rate limiting and protection against brute-force attacks.
+- Log important login events and administrative actions.
+
+The two designated addresses must receive the initial Super Admin privileges only after their identities have been securely verified and provisioned.
+
+#### Additional Super Admin management
+
+Authorized Super Admins must be able to:
+
+- Invite additional Super Admins by email.
+- Grant or revoke administrative access.
+- Configure permissions for other staff and administrators.
+- Suspend or reactivate accounts.
+- Review account activity.
+- Revoke sessions when necessary.
+
+Use secure, expiring invitation links. Do not email plaintext passwords. Never store passwords in plaintext or expose secrets in frontend code, GitHub, browser logs or public configuration.
+
+A Super Admin should be able to manage the entire school through a dedicated, protected management portal.
+
+### 6. ADMISSIONS AND APPLICATION WORKFLOW
+
+Create a complete online admissions system.
+
+Applicants must be able to choose their intended educational level and submit a comprehensive application form.
+
+Collect appropriate information, including:
+
+- Applicant's full name
+- Date of birth
+- Gender where required for school administration
+- Nationality and contact information
+- Residential address
+- Parent or guardian information
+- Emergency contact
+- Previous school information where applicable
+- Intended class
+- Relevant educational history
+- Required supporting documents
+- Application declarations and consent
+
+Collect only information needed for legitimate educational purposes. Provide appropriate privacy safeguards for children and their guardians.
+
+Allow applicants to:
+
+1. Complete the online application form.
+2. Save progress or resume where practical.
+3. Upload required supporting documents.
+4. Download a PDF application form.
+5. Complete a downloaded form and upload the completed form for review.
+6. Receive an application reference number.
+7. Check their application status securely.
+8. Receive email notifications about application progress.
+
+#### Registration fee
+
+The initial application registration fee is **₦10,000 Nigerian naira**.
+
+Provide a configurable payment workflow supporting the school's approved payment methods.
+
+Applicants must be able to submit payment evidence where manual verification is required.
+
+Store payment references, amounts, dates, evidence and review status. Do not treat a screenshot or uploaded receipt as proof of successful payment until an authorized Finance Officer or Super Admin verifies it.
+
+Application statuses should include:
+
+- Draft
+- Submitted
+- Awaiting registration payment
+- Payment under review
+- Payment rejected
+- Under admissions review
+- Additional information required
+- Approved
+- Rejected
+- Withdrawn
+
+Authorized officers must be able to review the application and its supporting documents, request corrections, record decisions and add internal notes.
+
+Send appropriate email notifications when the application status changes.
+
+### 7. STUDENT ACCOUNT CREATION AND SCHOOL-FEE GATING
+
+After an application is approved:
+
+1. Generate a unique student ID.
+2. Create or provision the student's account.
+3. Send a secure account activation link by email.
+4. Allow the student or guardian to activate the account and establish credentials securely.
+5. Display the admission decision and outstanding school fees in the student's dashboard.
+
+**Admission approval must not automatically grant access to the learning library.**
+
+Students must remain restricted from protected learning resources, class discussions, assignments, assessments and other enrolled-student services until the required school fees have been submitted and verified by an authorized Finance Officer or Super Admin.
+
+Create a separate school-fee payment workflow with configurable fees, payment methods, evidence uploads and review statuses.
+
+Only after an authorized officer confirms the applicable payment should the system activate the student's permitted learning access.
+
+The server must enforce this restriction on every protected API and resource. Hiding a button in the user interface is not sufficient.
+
+Keep application registration fees and tuition payments as separate financial transactions.
+
+Support partial payments, outstanding balances, scholarships, discounts and instalments only when configured and approved by the school.
+
+### 8. STUDENT PORTAL
+
+Build a complete student dashboard with:
+
+- Personal profile
+- Student ID
+- Admission status
+- Fee and payment status
+- Current class and academic session
+- Enrolled subjects
+- Curriculum library
+- Learning materials
+- Live lessons
+- Lesson timetable
+- Class announcements
+- Assignments
+- Quizzes and examinations
+- Submission history
+- Results and report cards
+- Teacher feedback
+- Academic progress
+- School calendar
+- Discussion forums
+- Notifications
+- Downloadable approved documents
+- Support and help requests
+
+The portal should be age-appropriate, accessible and easy for students and guardians to navigate.
+
+Where appropriate, support parent or guardian access to a child's academic progress and school communications, subject to the school's policies and verified authorization.
+
+### 9. LEARNING MANAGEMENT SYSTEM
+
+Use the learning experience of the following platform as inspiration for the organization and usability of the student learning environment:
+
+https://abudlc.vigilearnlms.com/
+
+Study only the relevant learning-management concepts, such as course navigation, learning resources, student progress and assessment organization. Do not copy its proprietary branding, text, design assets, source code or unrelated website functionality.
+
+Develop an original SNCL ACADEMY learning environment.
+
+#### Learning features
+
+Implement:
+
+- Subject-based learning spaces
+- Topic and lesson organization
+- Downloadable learning resources
+- PDFs and educational documents
+- Videos and other authorized media
+- Lesson notes
+- Student progress tracking
+- Teacher announcements
+- Assignment creation and submission
+- Quizzes and examinations
+- Automatic marking for suitable question types
+- Manual marking for written responses
+- Feedback and grades
+- Due dates and late-submission policies
+- Student learning history
+
+Support resource access according to class enrolment, student payment eligibility and assigned permissions.
+
+### 10. NIGERIAN CURRICULUM AND DIGITAL LIBRARY
+
+Build a curriculum structure covering all 15 class levels and all applicable subjects in the Nigerian school system.
+
+Use official Nigerian Educational Research and Development Council curriculum materials as a primary reference:
+
+https://www.nerdc.gov.ng/content_manager/new_curriculum_home.html
+
+https://nerdc.gov.ng/content_manager/new_senior_curriculum_home.html
+
+Verify the applicable curriculum versions and subject requirements for each educational level. Do not assume every subject applies to every class.
+
+For every class and subject, organize content into:
+
+- Curriculum overview
+- Learning objectives
+- Topics and subtopics
+- Term-by-term scheme of work
+- Lesson notes
+- Examples and explanations
+- Practice exercises
+- Assignments
+- Quizzes
+- Revision materials
+- Recommended reading
+- Assessment criteria
+- Teacher resources
+
+The target is to develop a comprehensive library that may reach **50–100 pages of material per subject** where appropriate. This is a content target, not permission to fabricate material or pad documents with repetitive text.
+
+Use properly reviewed, original educational material and lawfully licensed or officially permitted resources. Record the source, version and applicable class or subject for curriculum documents.
+
+Do not scrape or redistribute copyrighted textbooks without permission.
+
+Build an administrative curriculum manager that allows authorized staff to upload, organize, update, replace and archive PDFs, lesson notes, images, videos and other teaching resources.
+
+Do not claim that all curriculum content is complete until each subject has been populated and reviewed.
+
+### 11. CLASSROOMS AND STUDENT PRIVACY
+
+Students must be assigned to their appropriate class and subjects.
+
+A student should only see:
+
+- Their own private profile and records
+- Their enrolled classes and subjects
+- Authorized learning resources
+- Class announcements intended for their class
+- Authorized classmates within their own class
+- Their own submissions, grades and feedback
+
+Students must not be able to browse other classes, access other students' private records or view unauthorized results, payments or documents.
+
+Implement server-side authorization and database access rules for every relevant operation.
+
+Teachers should see only the classes, students and records they are authorized to manage.
+
+### 12. GOOGLE MEET INTEGRATION
+
+Integrate Google Meet for virtual lessons.
+
+The platform must support authorized Super Admins and designated teachers or facilitators creating and managing lessons using an approved school Google account or properly authorized Google Workspace identity.
+
+Provide:
+
+- Lesson title
+- Class and subject
+- Assigned teacher
+- Date and time
+- Duration
+- Meeting link
+- Lesson description
+- Attendance tracking
+- Lesson status
+- Notifications and reminders
+- Rescheduling and cancellation
+
+Use authorized Google APIs or supported Google Calendar/Meet integration where necessary. Implement OAuth securely and request only the permissions needed.
+
+Do not assume that knowing a meeting link is sufficient authorization to access a lesson.
+
+Students should only see the meetings for their own enrolled classes and only when their accounts are eligible for learning access.
+
+Allow manual meeting-link entry as a controlled fallback when automatic meeting creation is not configured.
+
+### 13. TEACHER AND FACILITATOR PORTAL
+
+Provide an interface for authorized teachers and facilitators to:
+
+- View assigned classes and subjects
+- Access class lists
+- Create and schedule lessons
+- Manage authorized Google Meet sessions
+- Upload learning materials
+- Publish announcements
+- Create assignments and quizzes
+- Review student submissions
+- Grade assessments
+- Provide feedback
+- Record attendance
+- Track student progress
+- Submit academic reports
+
+Teachers must not receive unrestricted access to finance, school-wide administration, Super Admin management or unrelated classes.
+
+### 14. ASSESSMENTS, GRADING AND ACADEMIC RECORDS
+
+Implement an academic assessment system supporting:
+
+- Continuous assessment
+- Assignments
+- Quizzes
+- Examinations
+- Configurable assessment weights
+- Subject grades
+- Term results
+- Annual results
+- Attendance records
+- Teacher comments
+- Promotion decisions
+- Academic history
+
+Allow administrators to configure grading scales and promotion rules according to school policy and applicable curriculum requirements.
+
+Maintain an auditable record of grade creation, edits, approval and publication.
+
+Students should only see results authorized for release to them.
+
+### 15. TRANSCRIPTS, CERTIFICATES AND SCHOOL DOCUMENTS
+
+Create a document management and generation system supporting:
+
+- Admission letters
+- Student ID cards
+- Fee receipts
+- Payment statements
+- Term report cards
+- Annual report cards
+- Transcripts
+- Completion certificates
+- Other approved school documents
+
+Provide configurable templates with the school logo, student details, class, academic session, authorized signatures and other appropriate fields.
+
+Authorized Super Admins should be able to edit templates and approve document issuance.
+
+Documents should be generated from verified database records rather than manually re-entered information wherever possible.
+
+Implement document numbering, issue dates, version history and an audit trail.
+
+For sensitive academic documents, require appropriate authorization before issuance. Where useful, add document verification codes or QR codes.
+
+Never issue a certificate that falsely represents an unearned qualification. Document generation and issuance must follow the school's approval policies.
+
+### 16. FINANCE AND PAYMENT MANAGEMENT
+
+Create a centralized finance module for:
+
+- Registration fees
+- Tuition and school fees
+- Other approved charges
+- Payment evidence
+- Payment references
+- Verification decisions
+- Receipts
+- Outstanding balances
+- Approved discounts and scholarships
+- Refunds and reversals
+- Financial summaries
+- Reports
+
+Support Nigerian naira as the primary fee currency, with other currencies configurable if required.
+
+Provide clear separation between applicants, students, payment submissions and confirmed transactions.
+
+Integrate an approved payment gateway only after its credentials and account configuration have been supplied securely.
+
+Never expose payment secrets in client-side code. Never confirm payment solely because the browser reports success or an applicant uploads an image.
+
+### 17. ADMINISTRATION AND CONTENT MANAGEMENT
+
+Build a comprehensive Super Admin dashboard with:
+
+- Total applicants
+- Applications awaiting review
+- Approved and rejected applications
+- Enrolled students by class
+- Outstanding tuition
+- Payments awaiting verification
+- Staff and teacher records
+- Active classes
+- Curriculum resource status
+- Scheduled live lessons
+- Assessment activity
+- Academic results
+- Documents awaiting approval
+- Reports and analytics
+- Recent administrative activity
+
+Provide searchable, filterable, paginated management tables.
+
+Authorized administrators must be able to create, edit, review, approve, deactivate, archive and export appropriate records.
+
+Include a website content management system that allows administrators to manage pages, banners, images, downloadable PDFs, announcements, news, menus and school contact information without modifying source code.
+
+Support uploading and replacing files using secure storage. Validate file types and sizes, protect private files, and prevent unauthorized access to sensitive documents.
+
+### 18. EMAIL NOTIFICATIONS
+
+Implement email notifications for important events, including:
+
+- Application submission
+- Registration fee submission
+- Payment verification or rejection
+- Admissions decisions
+- Requests for additional information
+- Student account activation
+- School-fee verification
+- Class enrollment
+- Lesson scheduling and changes
+- Assignment deadlines
+- Assessment results where authorized
+- Document availability
+- Administrative invitations
+- Security events
+
+Use a properly configured email provider or service with verified sender details.
+
+Keep email templates editable where appropriate.
+
+Never send plaintext passwords. Use secure activation and password-reset links that expire and can be revoked.
+
+Do not claim emails were sent unless the email service confirms successful delivery or acceptance.
+
+### 19. DATABASE AND RECORD MANAGEMENT
+
+Create a well-structured relational database using Cloudflare D1 or another explicitly approved database service.
+
+The database must support, at minimum:
+
+- Users and authentication identities
+- Roles and permissions
+- Super Admin invitations
+- Student profiles
+- Parent and guardian relationships
+- Applications and application documents
+- Registration fee records
+- Tuition and other payment records
+- Academic sessions and terms
+- Class levels and class groups
+- Subjects and subject assignments
+- Enrolments
+- Staff and teacher profiles
+- Curriculum resources
+- Live lessons
+- Attendance
+- Assessments
+- Submissions
+- Grades
+- Report cards
+- Transcripts and certificates
+- Website content
+- Announcements
+- Notifications
+- Audit events
+- System settings
+
+Use stable identifiers, appropriate indexes, relational constraints and migration files.
+
+Avoid duplicate student records and inconsistent payment states. Use database transactions for critical multi-step operations.
+
+Create seed data only for clearly identified development or test environments. Never populate production with fake students or financial records presented as real.
+
+### 20. TECHNICAL ARCHITECTURE AND DEPLOYMENT
+
+Use a maintainable architecture suitable for a secure production web application.
+
+The existing project foundation uses:
+
+- React
+- TypeScript
+- Vite
+- Cloudflare Pages
+- Cloudflare Pages Functions
+- A planned Cloudflare D1 database
+
+Inspect the current repository before changing the architecture. Preserve useful existing code and configuration. Do not recreate the project from scratch unnecessarily.
+
+Use Cloudflare Pages Functions or an appropriate server-side service for protected backend operations.
+
+Configure:
+
+- Production and development environments
+- Database migrations
+- Secure environment variables and secrets
+- Authentication callbacks
+- API error handling
+- Input validation
+- Logging
+- Backups and recovery planning
+- Automated tests
+- Build and deployment checks
+- Appropriate security headers
+- Rate limiting
+- Monitoring and operational documentation
+
+Never commit API keys, passwords, OAuth client secrets, payment credentials or production database secrets to GitHub.
+
+Do not assume that a database exists or is connected merely because its binding appears in a configuration file.
+
+### 21. SECURITY, PRIVACY AND CHILD PROTECTION
+
+Implement security throughout the platform rather than relying on frontend restrictions.
+
+Required safeguards include:
+
+- Server-side role and resource authorization
+- Secure session management
+- Password hashing through a trusted authentication provider or established library
+- Multi-factor authentication for privileged accounts where supported
+- Protection against cross-site scripting, SQL injection, CSRF and common web attacks
+- Upload validation and access control
+- Rate limiting
+- Secure password resets and invitation links
+- Audit logging
+- Restricted administrative operations
+- Data minimization
+- Privacy notices and consent workflows
+- Secure handling of children's information
+- Appropriate retention and deletion policies
+- Backup and disaster recovery procedures
+
+Review applicable privacy and education requirements in the jurisdictions where the school operates, including relevant Nigerian and Saudi Arabian obligations.
+
+Do not expose student information, guardian contact details, payment evidence, grades or private documents to unauthorized users.
+
+### 22. DEVELOPMENT AND TESTING REQUIREMENTS
+
+Work incrementally against the existing GitHub repository.
+
+Before implementation:
+
+1. Inspect all repository files.
+2. Identify what already works and what is only a placeholder.
+3. Check the build and dependency configuration.
+4. Identify missing services, bindings and credentials.
+5. Create a prioritized implementation plan.
+6. Preserve the independence of SNCL ACADEMY from Pluracore.
+
+During implementation:
+
+- Make actual code changes.
+- Commit changes to the designated repository.
+- Avoid replacing working code without a reason.
+- Implement and test features in logical stages.
+- Use migrations for database changes.
+- Document all required configuration.
+- Use mock data only for development and label it clearly.
+- Do not expose real personal information in tests.
+
+Test at minimum:
+
+- Successful and failed login
+- Super Admin authorization
+- Unauthorized access attempts
+- Admissions submission and review
+- Registration fee verification
+- Account activation
+- Tuition verification and library-access gating
+- Student class isolation
+- Teacher permissions
+- Resource uploads
+- Assignments and grading
+- Document approval and generation
+- Email notification workflows
+- Database persistence
+- Mobile responsiveness
+- Production build and deployment
+
+Do not report a feature as complete unless its required code exists and the relevant tests or verification have succeeded.
+
+### 23. IMPLEMENTATION PRIORITIES
+
+Build the platform in the following order.
+
+**Phase 1 — Foundation**
+- Inspect and complete the repository foundation.
+- Establish the application structure.
+- Configure environments and database migrations.
+- Deploy an initial working version.
+- Establish automated build checks.
+
+**Phase 2 — Authentication and administration**
+- Secure Super Admin authentication.
+- Provision the two initial Super Admin identities.
+- Add staff invitations and permissions.
+- Implement audit logging.
+- Create the initial administrative portal.
+
+**Phase 3 — Admissions and finance**
+- Build online applications and document uploads.
+- Implement the ₦10,000 registration fee workflow.
+- Add manual verification.
+- Implement admission decisions and email notifications.
+- Create student IDs and secure activation.
+- Implement tuition verification and learning-access restrictions.
+
+**Phase 4 — Student and teacher portals**
+- Build the 15 class levels.
+- Add class and subject assignments.
+- Implement the student and teacher dashboards.
+- Add announcements, learning resources and class privacy.
+
+**Phase 5 — Curriculum and virtual classrooms**
+- Build the curriculum library.
+- Organize subjects and resources by class.
+- Implement assignments, quizzes and examinations.
+- Integrate Google Meet.
+- Add attendance and progress tracking.
+
+**Phase 6 — Academic records and documents**
+- Implement grading and results.
+- Add report cards and transcripts.
+- Build configurable certificate templates.
+- Implement approval and document verification workflows.
+
+**Phase 7 — Full administration and production readiness**
+- Complete content management.
+- Finalize financial reporting and analytics.
+- Test security and authorization.
+- Verify backups, deployment and monitoring.
+- Conduct end-to-end acceptance testing.
+
+### 24. IMPORTANT OPERATING INSTRUCTIONS FOR THE AI DEVELOPER
+
+Act as the lead software architect and implementation engineer for SNCL ACADEMY.
+
+I want you to do the actual work, not merely explain how I could do it.
+
+Use the GitHub repository and available authorized development tools to inspect, edit, test and commit the project. If a tool or integration is not connected, explain exactly what is missing and provide the shortest next action required from me.
+
+Do not claim that files were uploaded, code was committed, a build succeeded, a database was created, authentication works or a website is live unless you have verified the relevant result.
+
+Do not silently skip unfinished requirements. Maintain a checklist showing:
+
+- Completed and verified
+- Implemented but not yet verified
+- In progress
+- Blocked by credentials, permissions or external setup
+- Not started
+
+For each implementation phase, report the files changed, database migrations added, tests run, build results, outstanding configuration and next actions.
+
+Never invent credentials or request that I paste secret passwords or API keys into source files. Use secure secret-management mechanisms.
+
+Keep the project name, repository, branding and school requirements consistent throughout development.
+
+### 25. IMMEDIATE NEXT ACTION
+
+Start by inspecting the current contents of:
+
+https://github.com/princeahmedaliyu-dotcom/sncl-academy
+
+Verify whether the repository contains the expected foundation files. The repository has previously been found empty, so do not assume an earlier upload succeeded without checking.
+
+If it is empty, upload the existing SNCL ACADEMY foundation from the available project files. If the files are unavailable, recreate the necessary foundation in the repository.
+
+Then:
+
+1. Verify the files and default branch.
+2. Run or arrange a production build.
+3. Prepare the Cloudflare Pages deployment.
+4. Configure the D1 database and required bindings.
+5. Implement secure Super Admin authentication and authorization for the two designated email identities.
+6. Continue through the implementation phases in order.
+
+**The final objective is a fully operational SNCL ACADEMY virtual school, with secure Super Admin control over the entire school website and its academic, financial, administrative and learning operations.**
