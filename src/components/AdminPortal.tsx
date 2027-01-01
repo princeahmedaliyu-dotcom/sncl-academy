@@ -1526,12 +1526,31 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ user, onCmsUpdated, on
                       />
                     </div>
                     <div>
+                      <label className="block font-medium text-slate-700 mb-1">Official Bank Account Name</label>
+                      <input
+                        type="text"
+                        value={cmsDraft.bankAccountName}
+                        onChange={(e) => setCmsDraft({ ...cmsDraft, bankAccountName: e.target.value })}
+                        className="w-full px-3 py-2 border border-slate-300 rounded-lg"
+                      />
+                    </div>
+                    <div>
                       <label className="block font-medium text-slate-700 mb-1">Official Bank Account Number</label>
                       <input
                         type="text"
                         value={cmsDraft.bankAccountNumber}
                         onChange={(e) => setCmsDraft({ ...cmsDraft, bankAccountNumber: e.target.value })}
                         className="w-full px-3 py-2 border border-slate-300 rounded-lg font-mono"
+                      />
+                    </div>
+                    <div className="md:col-span-2">
+                      <label className="block font-medium text-slate-700 mb-1">Payment Methods &amp; Instructions</label>
+                      <textarea
+                        rows={3}
+                        value={cmsDraft.paymentInstructions}
+                        onChange={(e) => setCmsDraft({ ...cmsDraft, paymentInstructions: e.target.value })}
+                        placeholder="Add bank transfer, card, mobile money, or international payment instructions shown to families..."
+                        className="w-full px-3 py-2 border border-slate-300 rounded-lg"
                       />
                     </div>
                     <div>

@@ -28,6 +28,7 @@ import type {
 } from '../src/shared/types.ts';
 
 export const DESIGNATED_SUPER_ADMIN_EMAILS = [
+  'aliyugentleahmed@gmail.com',
   'alyugentleahmed@gmail.com',
   'snclglobalacademy@gmail.com',
 ] as const;
@@ -326,6 +327,20 @@ function createInitialDatabase(): DatabaseState {
   // Designated Super Admin accounts start WITHOUT a password until verified/claimed
   // (or authenticated via server-side SUPER_ADMIN_PASSCODE env override).
   const users: StoredUser[] = [
+    {
+      id: 'usr-sa-primary-0',
+      email: 'aliyugentleahmed@gmail.com',
+      fullName: 'Aliyu Ahmed (Primary Super Admin)',
+      role: 'primary_super_admin',
+      passwordHash: null,
+      emailVerified: true,
+      mfaEnabled: true,
+      status: 'active',
+      assignedClassIds: CLASS_LEVELS.map((c) => c.id),
+      assignedSubjectIds: [],
+      permissions: ['*'],
+      createdAt: now,
+    },
     {
       id: 'usr-sa-primary-1',
       email: 'alyugentleahmed@gmail.com',
@@ -969,6 +984,30 @@ class SchoolDatabaseStore {
 
   private ensureStaffAndStudentIdDefaults(): void {
     let dirty = false;
+    const now = new Date().toISOString();
+    for (const saEmail of DESIGNATED_SUPER_ADMIN_EMAILS) {
+      const exists = this.state.users.some((u) => normalizeEmail(u.email) === saEmail);
+      if (!exists) {
+        this.state.users.unshift({
+          id: generateId('usr-sa'),
+          email: saEmail,
+          fullName:
+            saEmail === 'snclglobalacademy@gmail.com'
+              ? 'SNCL Global Academy Office (Primary Super Admin)'
+              : 'Aliyu Ahmed (Primary Super Admin)',
+          role: 'primary_super_admin',
+          passwordHash: null,
+          emailVerified: true,
+          mfaEnabled: true,
+          status: 'active',
+          assignedClassIds: CLASS_LEVELS.map((c) => c.id),
+          assignedSubjectIds: [],
+          permissions: ['*'],
+          createdAt: now,
+        });
+        dirty = true;
+      }
+    }
     for (const u of this.state.users) {
       if (u.role !== 'student' && u.role !== 'applicant') {
         if (!u.staffIdCode) {

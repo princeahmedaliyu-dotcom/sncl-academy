@@ -27,7 +27,7 @@ export const AuthPortalModal: React.FC<AuthPortalModalProps> = ({
   const [tab, setTab] = useState<'student' | 'staff' | 'super_admin' | 'activate' | 'reset'>(initialTab);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [claimEmail, setClaimEmail] = useState('alyugentleahmed@gmail.com');
+  const [claimEmail, setClaimEmail] = useState('aliyugentleahmed@gmail.com');
   const [claimName, setClaimName] = useState('');
   const [claimPassword, setClaimPassword] = useState('');
   const [activationToken, setActivationToken] = useState(prefillToken);
@@ -213,6 +213,9 @@ export const AuthPortalModal: React.FC<AuthPortalModalProps> = ({
                 type="button"
                 onClick={() => {
                   setTab(item.id);
+                  if (item.id === 'super_admin' && !email) {
+                    setEmail(claimEmail || 'aliyugentleahmed@gmail.com');
+                  }
                   setError('');
                   setNotice('');
                 }}
@@ -253,13 +256,34 @@ export const AuthPortalModal: React.FC<AuthPortalModalProps> = ({
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={
                     tab === 'super_admin'
-                      ? 'Alyugentleahmed@gmail.com'
+                      ? 'aliyugentleahmed@gmail.com'
                       : tab === 'staff'
                         ? 'teacher.math@sncl.edu.ng'
                         : 'student.paid@sncl.edu.ng'
                   }
                   className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-700 focus:border-blue-700"
                 />
+                {tab === 'super_admin' && saStatus?.designated && saStatus.designated.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 mt-2">
+                    {saStatus.designated.map((d) => (
+                      <button
+                        key={d.email}
+                        type="button"
+                        onClick={() => {
+                          setEmail(d.email);
+                          setClaimEmail(d.email);
+                        }}
+                        className={`text-[11px] px-2 py-1 rounded border transition-colors cursor-pointer ${
+                          email.toLowerCase() === d.email.toLowerCase()
+                            ? 'bg-purple-50 border-purple-300 text-purple-900 font-semibold'
+                            : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
+                        }`}
+                      >
+                        {d.email}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
 
               <div>
@@ -532,7 +556,7 @@ export const AuthPortalModal: React.FC<AuthPortalModalProps> = ({
                 <strong className="text-slate-900">School-Fee Learning Gate:</strong> Approved students cannot access courses, Google Meet classes, or assessments until Finance verifies tuition.
               </li>
               <li>
-                <strong className="text-slate-900">Designated Super Admins:</strong> Alyugentleahmed@gmail.com and Snclglobalacademy@gmail.com require password provisioning or server SUPER_ADMIN_PASSCODE.
+                <strong className="text-slate-900">Designated Super Admins:</strong> aliyugentleahmed@gmail.com, alyugentleahmed@gmail.com, and snclglobalacademy@gmail.com require password provisioning or server SUPER_ADMIN_PASSCODE.
               </li>
             </ul>
           </div>
