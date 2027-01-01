@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   Award,
+  BookMarked,
   BookOpen,
   Calendar,
   CheckCircle2,
@@ -34,6 +35,7 @@ import type {
   Submission,
   SupportTicket,
 } from '../shared/types';
+import { CloudNotesPanel } from './CloudNotesPanel';
 import { IdCardModal } from './IdCardModal';
 import { PrintableDocumentModal } from './PrintableDocumentModal';
 
@@ -78,6 +80,7 @@ type StudentTab =
   | 'results'
   | 'tuition'
   | 'forum'
+  | 'cloud_notes'
   | 'support';
 
 export const StudentPortal: React.FC<StudentPortalProps> = ({ user, cms, onLogout }) => {
@@ -309,6 +312,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({ user, cms, onLogou
     { id: 'results', label: 'Results & Documents', icon: <Award className="w-4 h-4" /> },
     { id: 'tuition', label: 'Tuition & Payments', icon: <CreditCard className="w-4 h-4" /> },
     { id: 'forum', label: 'Class Forum', icon: <MessageSquare className="w-4 h-4" />, gated: true },
+    { id: 'cloud_notes', label: 'Cloud Notes', icon: <BookMarked className="w-4 h-4" /> },
     { id: 'support', label: 'Help & Support', icon: <HelpCircle className="w-4 h-4" /> },
   ];
 
@@ -1220,6 +1224,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({ user, cms, onLogou
                   </div>
                 </div>
               )}
+              {tab === 'cloud_notes' && <CloudNotesPanel />}
             </>
           )}
         </main>
